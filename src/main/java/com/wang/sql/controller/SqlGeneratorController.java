@@ -3,6 +3,8 @@ package com.wang.sql.controller;
 import com.wang.sql.dto.GeneratorDTO;
 import com.wang.sql.service.SqlGeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -29,8 +31,12 @@ public class SqlGeneratorController {
      * 2.
      */
     @PostMapping("/sql/generator")
-    public void generator(@RequestBody GeneratorDTO generatorDTO){
-        sqlGeneratorService.generator(generatorDTO);
+    public ResponseEntity<byte[]> generator(@RequestBody GeneratorDTO generatorDTO) {
+        byte[] zipBytes = sqlGeneratorService.generator(generatorDTO);
+        return ResponseEntity.ok()
+                .header("Content-Disposition", "attachment; filename=sql_scripts.zip")
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(zipBytes);
     }
 
 
