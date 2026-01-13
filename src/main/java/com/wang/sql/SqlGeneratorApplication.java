@@ -1,13 +1,13 @@
-package com.wang.openAi;
+package com.wang.sql;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class OpenAiApplication {
+public class SqlGeneratorApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(com.wang.openAi.OpenAiApplication.class, args);
+        SpringApplication.run(SqlGeneratorApplication.class, args);
     }
 
 }

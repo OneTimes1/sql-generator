@@ -9,9 +9,9 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.wang</groupId>
-    <artifactId>openAi</artifactId>
+    <artifactId>sql</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>openAi</name>
+    <name>generator</name>
     <properties>
         <java.version>8</java.version>
     </properties>
